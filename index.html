@@ -300,7 +300,7 @@ function over(){G.run=false;if(G.t<0)G.t=0;hud();
   if(G.score>best){best=G.score;try{localStorage.setItem('pp-cny-best',best)}catch(_){}}
   setTimeout(()=>{const p=PRIZES.filter(x=>G.score>=x[0]).pop();$('final').textContent=G.score+' 分';$('best').textContent='最高紀錄 '+best+' 分';$('rank').textContent=p[1];$('prize').textContent=G.score>=1000?p[2]:'再 '+(1000-G.score)+' 分就有瑪德蓮！';$('efill').style.width='0%';setTimeout(()=>{$('efill').style.width=Math.min(100,G.score/10)+'%'},50);$('endimg').src=IMG[IP[me].k+'_f'];
     const won=G.score>=1000;$('coupon').hidden=won;$('win').hidden=!won;$('redeem').hidden=!won;$('wstamp').hidden=true;$('wnote').hidden=true;
-    if(won){const d=new Date(),A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[(Math.random()*A.length)|0];$('wcode').textContent='PP-'+c;clockTick()}
+    if(won&&PREVIEW){$('redeem').hidden=true;$('wcode').textContent='試玩・不可兌換';clockTick()}else if(won){const d=new Date(),A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[(Math.random()*A.length)|0];$('wcode').textContent='PP-'+c;clockTick()}
     $('end').hidden=false},700)}
 function clockTick(){const d=new Date(),z=n=>String(n).padStart(2,'0');$('wclock').textContent=d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+'  '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())}
 setInterval(()=>{if(!$('win').hidden)clockTick()},1000);
@@ -354,7 +354,7 @@ function draw(){
 let last=0;
 function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(G&&G.cd>0){const p=Math.ceil(G.cd);G.cd-=dt;if(G.cd<=0){G.cd=0;G.run=true;snd(1046,.25,'triangle',.05)}else if(Math.ceil(G.cd)<p)snd(660,.12,'triangle',.04)}if(G&&G.run)step(dt);draw();$('hint').hidden=!(G&&G.run&&G.el<4);requestAnimationFrame(loop)}
 const OPEN=new Date('2027-02-10T00:00:00+08:00'),CLOSE=new Date('2027-03-01T00:00:00+08:00');
-function gateMsg(){const n=new Date();if(n<OPEN)return '活動將於 2/10（三）開始，2/10～2/28 開放遊玩，敬請期待！';if(n>=CLOSE)return '活動已於 2/28 結束，謝謝大家參加！';return ''}
+const PREVIEW=/[?&]preview=pp0210(&|$)/.test(location.search);function gateMsg(){if(PREVIEW)return '';const n=new Date();if(n<OPEN)return '活動將於 2/10（三）開始，2/10～2/28 開放遊玩，敬請期待！';if(n>=CLOSE)return '活動已於 2/28 結束，謝謝大家參加！';return ''}
 function applyGate(){const m=gateMsg();$('closed').textContent=m;$('closed').hidden=!m;$('go').hidden=!!m;$('again').hidden=!!m;return !m}
 function start(){if(!applyGate()){$('end').hidden=true;$('start').hidden=false;return}snd(660,.1,'triangle',.03);reset();G.run=false;G.cd=3;$('start').hidden=true;$('end').hidden=true}
 function slider(el,cb){
@@ -377,6 +377,7 @@ slider($('redeem'),()=>{$('wstamp').hidden=false;$('redeem').hidden=true});
  $('pl').addEventListener('click',()=>go(-1));$('pr').addEventListener('click',()=>go(1));
  [...pk.children].forEach(el=>el.addEventListener('click',()=>el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})));}
 {const m=$('mute'),u=()=>{m.textContent=MUTED?'🔇':'🔊'};u();m.addEventListener('pointerdown',e=>e.stopPropagation());m.addEventListener('click',()=>{MUTED=!MUTED;try{localStorage.setItem('pp-mute',MUTED?'1':'0')}catch(_){}u()})}
+if(PREVIEW){document.querySelector('.kick').textContent='🔧 試玩模式（內部測試用，不能兌換）'}
 applyGate();setInterval(()=>{if(!G||!G.run)applyGate()},30000);
 requestAnimationFrame(loop);
 }
