@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.closedmsg{margin-top:12px!important;background:#d62f3f;color:#fff!important;border-radius:16px;padding:12px;font-weight:900;font-size:16px!important}
 </style></head><body>
-<title>Piepai 羊年接材料</title><meta name="description" content="Piepai 2027 羊年小遊戲：接住烘焙材料，60 秒拿到 1000 分送瑪德蓮！">
+<title>羊羊接好運｜Piepai</title><meta name="description" content="羊羊接好運｜Piepai 2027 羊年小遊戲：接住烘焙材料，60 秒拿到 1000 分送瑪德蓮！">
 <meta name="claude:search" content="手機新年小遊戲：2027 羊年主題，左右拖動 Piepai 角色，用頭上的金盤子接住掉下來的麵粉、雞蛋、奶油、打蛋器、擀麵棍和金色瑪德蓮，避開鞭炮。紅金色的過年室內場景，有燈籠、春聯、倒福、窗外煙火和可愛小羊，角色戴著小羊角。結束顯示分數與獎勵。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -80,9 +80,11 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:cl
 .ebar{margin-top:10px;height:12px}.ebar i{transition:width .8s ease-out}
 .coupon{padding:12px}.coupon b{font-size:20px}
 
+header h1 small{font-size:12px;font-weight:700;color:var(--muted);margin-left:2px}
+.sub{margin:-4px 0 4px!important;font-weight:700;color:var(--ink)!important}
 </style>
 <div class="app">
-  <header><h1>Piepai 羊年接材料</h1><div class="stat"><span class="hearts" id="hearts">♥♥♥</span><span class="pill t" id="time">60</span><button class="sbtn" id="mute" aria-label="音效開關">🔊</button></div></header>
+  <header><h1>羊羊接好運 <small>Piepai</small></h1><div class="stat"><span class="hearts" id="hearts">♥♥♥</span><span class="pill t" id="time">60</span><button class="sbtn" id="mute" aria-label="音效開關">🔊</button></div></header>
   <div class="goal"><div class="gbar"><i id="gfill"></i><span id="gtxt"><b id="score">0</b> / 1000 分</span></div><b class="gm">🎁 瑪德蓮</b></div>
   <div class="wrap" id="wrap"><canvas id="cv"></canvas><div class="hint" id="hint">手指左右拖動角色，接住烘焙材料！</div></div>
 </div>
@@ -90,7 +92,7 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:cl
 <div class="overlay" id="start">
   <div class="panel">
     <p class="kick">2027 羊年行大運・活動期間 2/10～2/28</p>
-    <h2>接住烘焙材料，迎新年！</h2>
+    <h2>羊羊接好運</h2><p class="sub">接住烘焙材料，迎新年！</p>
     <div class="pickwrap"><button class="arr" id="pl" aria-label="上一個角色">‹</button><div class="pick" id="pick"></div><button class="arr" id="pr" aria-label="下一個角色">›</button></div>
     <p class="how">手指<b>左右拖動</b>，用頭上的金盤子接住掉下來的東西</p>
     <div class="legend">
@@ -110,13 +112,13 @@ header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:cl
     <div class="big" id="final">0 分</div>
     <p id="best"></p>
     <div class="coupon" id="coupon"><span id="rank">小羊咩咩</span><b id="prize">—</b><div class="gbar ebar"><i id="efill"></i></div></div>
-    <div class="win" id="win" hidden><h3>瑪德蓮兌換券</h3><svg viewBox="0 0 220 170" aria-label="瑪德蓮"><defs><radialGradient id="mg" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd98a"/><stop offset=".6" stop-color="#f2a93b"/><stop offset="1" stop-color="#c9761a"/></radialGradient></defs>
+    <div class="win" id="win" hidden><h3>瑪德蓮兌換券</h3><svg viewBox="0 0 220 170" aria-label="瑪德蓮"><defs><radialGradient id="mg" cx="42%" cy="40%" r="65%"><stop offset="0" stop-color="#eaa965"/><stop offset=".6" stop-color="#c4743a"/><stop offset="1" stop-color="#8f4a1c"/></radialGradient><clipPath id="mc"><path d="M110 16 C142 16 160 84 154 112 C148 142 72 142 66 112 C60 84 78 16 110 16Z"/></clipPath></defs>
 <circle cx="110" cy="85" r="78" fill="#ffd23f" opacity=".22"/>
-<path d="M110 22 C160 26 196 60 190 104 C170 140 50 140 30 104 C24 60 60 26 110 22Z" fill="url(#mg)"/>
-<g stroke="#c4701a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"><path d="M110 128 L110 34"/><path d="M110 128 L80 38"/><path d="M110 128 L140 38"/><path d="M110 128 L54 56"/><path d="M110 128 L166 56"/><path d="M110 128 L38 84"/><path d="M110 128 L182 84"/></g>
-<path d="M30 104 C50 140 170 140 190 104 C178 122 140 132 110 132 C80 132 42 122 30 104Z" fill="#b8661a"/>
-<g fill="#fff" opacity=".85"><circle cx="78" cy="58" r="2.5"/><circle cx="96" cy="48" r="2"/><circle cx="126" cy="54" r="2.5"/><circle cx="146" cy="70" r="2"/><circle cx="70" cy="86" r="2"/><circle cx="150" cy="96" r="2.5"/><circle cx="104" cy="70" r="1.8"/></g>
-<ellipse cx="92" cy="50" rx="18" ry="7" fill="#fff" opacity=".25" transform="rotate(-18 92 50)"/>
+<g transform="rotate(-24 110 85)"><path d="M110 16 C142 16 160 84 154 112 C148 142 72 142 66 112 C60 84 78 16 110 16Z" fill="url(#mg)"/>
+<g clip-path="url(#mc)" fill="none" stroke-linecap="round"><g stroke="#6e320f" stroke-opacity=".5" stroke-width="5"><path d="M92 32 Q70 70 64 116"/><path d="M97 29 Q82 70 76 130"/><path d="M104 27 Q96 70 93 136"/><path d="M110 24 Q110 70 110 138"/><path d="M116 27 Q124 70 127 136"/><path d="M123 29 Q138 70 144 130"/><path d="M128 32 Q150 70 156 116"/></g>
+<g stroke="#ffd7a0" stroke-opacity=".45" stroke-width="2.5"><path d="M96 33 Q74 70 68 114"/><path d="M101 30 Q86 70 80 128"/><path d="M108 28 Q100 70 97 134"/><path d="M114 25 Q114 70 114 136"/><path d="M120 28 Q128 70 131 134"/><path d="M127 30 Q142 70 148 128"/></g>
+<ellipse cx="92" cy="62" rx="8" ry="22" fill="#fff0d2" opacity=".3" transform="rotate(-14 92 62)"/></g>
+<path d="M110 16 C142 16 160 84 154 112 C148 142 72 142 66 112 C60 84 78 16 110 16Z" fill="none" stroke="#7a3a12" stroke-opacity=".6" stroke-width="2"/></g>
 <g fill="#ffd23f"><path d="M30 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M190 36 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M196 140 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g></svg><div><span class="code" id="wcode">—</span></div><div class="clock" id="wclock"></div><div class="tip">請出示此畫面給店員兌換瑪德蓮一份</div><div class="stamp" id="wstamp" hidden>已兌換</div></div>
     <div class="slide staff" id="redeem" hidden><span>店員往右滑，完成兌換</span><i class="knob">✓</i></div>
     <p class="note" id="wnote" hidden></p>
@@ -244,7 +246,7 @@ function bg(){
   {const ly=fy-62,n=Math.max(5,Math.round(W/70));for(let i=0;i<n;i++){const x=(i+.5)*W/n,k=i%5;ctx.save();ctx.translate(x,ly);ctx.scale(1.3,1.3);
     ctx.fillStyle='rgba(0,0,0,.08)';ctx.beginPath();ctx.ellipse(0,0,14,3,0,0,7);ctx.fill();
     if(k===0){ctx.fillStyle='#f3c98b';ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-11,-12);ctx.lineTo(11,-12);ctx.lineTo(9,0);ctx.fill();ctx.fillStyle='#ffd6e0';[[-6,-14],[0,-17],[6,-14]].forEach(([a,b])=>{ctx.beginPath();ctx.arc(a,b,5.5,0,7);ctx.fill()});ctx.fillStyle='#e0263f';ctx.beginPath();ctx.arc(0,-22,2.6,0,7);ctx.fill()}
-    else if(k===1){ctx.fillStyle='#f2a93b';ctx.beginPath();ctx.moveTo(0,-13);ctx.quadraticCurveTo(12,-10,11,0);ctx.lineTo(-11,0);ctx.quadraticCurveTo(-12,-10,0,-13);ctx.fill();ctx.strokeStyle='#c97a1a';ctx.lineWidth=1;for(const a of [-.7,0,.7]){ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.sin(a)*10,-Math.cos(a)*12);ctx.stroke()}}
+    else if(k===1){ctx.save();ctx.translate(0,-6);ctx.rotate(1.25);madel(.62,false);ctx.restore()}
     else if(k===2){[['#ffc6d8',-7],['#d9e9b8',0],['#e1d3ff',7]].forEach(([c,dy],j)=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(-8+j*8,-4,5,3,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(-8+j*8,-9,5,3,0,0,7);ctx.fill();ctx.fillStyle='#fffaf0';ctx.fillRect(-12+j*8,-7.5,8,2)})}
     else if(k===3){ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(12,0);ctx.lineTo(12,-10);ctx.lineTo(-12,-16);ctx.closePath();ctx.fill();ctx.fillStyle='#ffb3c7';ctx.fillRect(-12,-6,24,2.5);ctx.fillStyle='#f3c98b';ctx.fillRect(-12,-2.5,24,2.5);ctx.fillStyle='#e0263f';ctx.beginPath();ctx.arc(4,-15,3,0,7);ctx.fill()}
     else{ctx.fillStyle='#d98a3d';ctx.beginPath();ctx.ellipse(0,-4,12,5,0,0,7);ctx.fill();ctx.fillStyle='#ffd166';ctx.beginPath();ctx.ellipse(0,-6,8.5,3,0,0,7);ctx.fill();ctx.strokeStyle='#c9842f';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-6,-6);ctx.lineTo(6,-6);ctx.moveTo(0,-8.5);ctx.lineTo(0,-3.5);ctx.stroke()}
@@ -305,6 +307,17 @@ function over(){G.run=false;if(G.t<0)G.t=0;hud();
 function clockTick(){const d=new Date(),z=n=>String(n).padStart(2,'0');$('wclock').textContent=d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+'  '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())}
 setInterval(()=>{if(!$('win').hidden)clockTick()},1000);
 
+function madel(s,glow){ctx.save();ctx.scale(s,s);
+  if(glow){ctx.fillStyle='rgba(255,215,90,.35)';ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.fill()}
+  const P=()=>{ctx.beginPath();ctx.moveTo(0,-17);ctx.bezierCurveTo(7.5,-17,11,0,10,7);ctx.bezierCurveTo(8.8,14.5,-8.8,14.5,-10,7);ctx.bezierCurveTo(-11,0,-7.5,-17,0,-17);ctx.closePath()};
+  const g=ctx.createRadialGradient(-3,-2,2,0,2,17);g.addColorStop(0,'#e9a865');g.addColorStop(.6,'#c4743a');g.addColorStop(1,'#8f4a1c');
+  P();ctx.fillStyle=g;ctx.fill();ctx.save();P();ctx.clip();ctx.shadowColor='transparent';
+  const ends=[[-9.6,6],[-7,11],[-3.5,13.3],[0,14],[3.5,13.3],[7,11],[9.6,6]];
+  ctx.lineCap='round';
+  for(const [x,y] of ends){ctx.strokeStyle='rgba(110,50,15,.55)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(x*.42,-14+Math.abs(x)*.25);ctx.quadraticCurveTo(x*.9,y*.15-1,x,y);ctx.stroke();
+    ctx.strokeStyle='rgba(255,215,160,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x*.42+1.1,-13.5+Math.abs(x)*.25);ctx.quadraticCurveTo(x*.9+1.3,y*.15-1,x+1.3,y-.6);ctx.stroke()}
+  ctx.fillStyle='rgba(255,240,210,.35)';ctx.beginPath();ctx.ellipse(-4,-6,2.5,6,-.25,0,7);ctx.fill();
+  ctx.restore();ctx.strokeStyle='rgba(120,55,18,.6)';ctx.lineWidth=1;P();ctx.stroke();ctx.restore()}
 function item(o){
   ctx.save();ctx.translate(o.x,o.y);ctx.rotate(o.a);ctx.scale(1.2,1.2);ctx.shadowColor='rgba(90,40,10,.35)';ctx.shadowBlur=6;ctx.shadowOffsetY=2;
   if(o.t==='flour'){ctx.fillStyle='#fffaf0';ctx.beginPath();ctx.moveTo(-12,-12);ctx.lineTo(12,-12);ctx.lineTo(14,14);ctx.lineTo(-14,14);ctx.closePath();ctx.fill();ctx.strokeStyle='#d9c7a8';ctx.lineWidth=1.2;ctx.stroke();ctx.fillStyle='#e8dcc6';ctx.beginPath();ctx.moveTo(-12,-12);ctx.lineTo(-8,-17);ctx.lineTo(0,-13);ctx.lineTo(8,-17);ctx.lineTo(12,-12);ctx.fill();ctx.fillStyle='#d6202f';ctx.fillRect(-10,-2,20,9);ctx.fillStyle='#fff';ctx.font='900 7px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('麵粉',0,2.8)}
@@ -312,7 +325,7 @@ function item(o){
   else if(o.t==='butter'){ctx.fillStyle='#ffe27a';ctx.beginPath();ctx.moveTo(-14,-2);ctx.lineTo(6,-10);ctx.lineTo(16,-4);ctx.lineTo(16,6);ctx.lineTo(-4,14);ctx.lineTo(-14,8);ctx.closePath();ctx.fill();ctx.fillStyle='#fff3b0';ctx.beginPath();ctx.moveTo(-14,-2);ctx.lineTo(6,-10);ctx.lineTo(16,-4);ctx.lineTo(-4,4);ctx.closePath();ctx.fill();ctx.fillStyle='#2f6fb2';ctx.beginPath();ctx.moveTo(-4,4);ctx.lineTo(16,-4);ctx.lineTo(16,2);ctx.lineTo(-4,10);ctx.closePath();ctx.fill()}
   else if(o.t==='whisk'){ctx.fillStyle='#8a5a3a';ctx.beginPath();ctx.roundRect(-3,6,6,14,3);ctx.fill();ctx.strokeStyle='#b9c2cc';ctx.lineWidth=1.6;for(const w of [3,6.5,10]){ctx.beginPath();ctx.ellipse(0,-6,w,12,0,0,7);ctx.stroke()}ctx.strokeStyle='#8f99a3';ctx.beginPath();ctx.moveTo(0,-18);ctx.lineTo(0,6);ctx.stroke()}
   else if(o.t==='pin'){ctx.rotate(.5);ctx.fillStyle='#d9a066';ctx.beginPath();ctx.roundRect(-12,-5,24,10,5);ctx.fill();ctx.fillStyle='#8a5a3a';ctx.beginPath();ctx.roundRect(-20,-2.5,9,5,2.5);ctx.fill();ctx.beginPath();ctx.roundRect(11,-2.5,9,5,2.5);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(-10,-4,20,2)}
-  else if(o.t==='mad'){ctx.fillStyle='rgba(255,220,100,.35)';ctx.beginPath();ctx.arc(0,0,22,0,7);ctx.fill();ctx.fillStyle='#f2a93b';ctx.beginPath();ctx.moveTo(0,-15);ctx.quadraticCurveTo(15,-10,14,6);ctx.quadraticCurveTo(0,16,-14,6);ctx.quadraticCurveTo(-15,-10,0,-15);ctx.fill();ctx.strokeStyle='#c97a1a';ctx.lineWidth=1.3;for(const a of [-.9,-.45,0,.45,.9]){ctx.beginPath();ctx.moveTo(0,10);ctx.lineTo(Math.sin(a)*13,10-Math.cos(a)*22);ctx.stroke()}ctx.fillStyle='#ffd84d';ctx.beginPath();ctx.ellipse(0,-6,5,3,0,0,7);ctx.fill();ctx.fillStyle='#fff';[[-8,-16],[10,-14],[12,8]].forEach(([a,b])=>{ctx.beginPath();for(let i=0;i<8;i++){const an=i*Math.PI/4,r=i%2?1:3.5;ctx.lineTo(a+Math.cos(an)*r,b+Math.sin(an)*r)}ctx.fill()})}
+  else if(o.t==='mad'){ctx.rotate(.35);madel(1.05,true)}
   else if(o.t==='bag'){ctx.fillStyle='rgba(255,220,80,.35)';ctx.beginPath();ctx.arc(0,0,22,0,7);ctx.fill();ctx.fillStyle='#d6202f';ctx.beginPath();ctx.moveTo(-8,-10);ctx.quadraticCurveTo(-18,10,0,14);ctx.quadraticCurveTo(18,10,8,-10);ctx.fill();ctx.fillStyle='#f2b705';ctx.fillRect(-9,-12,18,4);ctx.beginPath();ctx.moveTo(-6,-12);ctx.lineTo(-10,-18);ctx.lineTo(0,-14);ctx.lineTo(10,-18);ctx.lineTo(6,-12);ctx.fill();ctx.fillStyle='#ffd23f';ctx.font='900 9px "Noto Sans TC",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('福',0,3)}
   else if(o.t==='cracker'){ctx.fillStyle='#d6202f';ctx.beginPath();ctx.roundRect(-6,-14,12,28,3);ctx.fill();ctx.fillStyle='#ffd23f';ctx.fillRect(-6,-9,12,3);ctx.fillRect(-6,6,12,3);ctx.strokeStyle='#5a3a2a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-14);ctx.quadraticCurveTo(4,-19,1,-23);ctx.stroke();const f=performance.now()/60;ctx.fillStyle=['#ffd23f','#ff7a2a','#fff'][(f|0)%3];ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?2:5;ctx.lineTo(1+Math.cos(a)*r,-24+Math.sin(a)*r)}ctx.fill()}
   ctx.restore();
